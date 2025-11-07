@@ -1,0 +1,108 @@
+<aside class="navbar-filters">
+  <div class="filters-header">
+    <h2 class="filters-title">Filtres</h2>
+    <button class="reset-btn" (click)="resetFilters()">Réinitialiser</button>
+  </div>
+
+  <div class="filters-container">
+    <!-- Filtre Catégories -->
+    <div class="filter-section">
+      <div class="filter-header" (click)="toggleSection('categories')">
+        <h4 class="filter-title">Catégories</h4>
+        <span class="filter-arrow">▼</span>
+      </div>
+      <div class="filter-content" id="categories">
+        <div *ngFor="let category of categories" class="filter-item">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="category.checked"
+              (change)="onCategoryChange(category)"
+              class="filter-checkbox">
+            <span class="checkmark"></span>
+            <span class="filter-text">{{ category.name }}</span>
+            <span class="filter-count">({{ category.count }})</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtre Marques -->
+    <div class="filter-section">
+      <div class="filter-header" (click)="toggleSection('marques')">
+        <h4 class="filter-title">Marque</h4>
+        <span class="filter-arrow">▼</span>
+      </div>
+      <div class="filter-content" id="marques">
+        <div *ngFor="let marque of marques" class="filter-item">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="marque.checked"
+              (change)="onMarqueChange(marque)"
+              class="filter-checkbox">
+            <span class="checkmark"></span>
+            <span class="filter-text">{{ marque.name }}</span>
+            <span class="filter-count">({{ marque.count }})</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtre Prix -->
+    <div class="filter-section">
+      <div class="filter-header" (click)="toggleSection('prix')">
+        <h4 class="filter-title">Prix</h4>
+        <span class="filter-arrow">▼</span>
+      </div>
+      <div class="filter-content" id="prix">
+        <div class="price-range">
+          
+          <div class="range-slider">
+            <input 
+              type="range" 
+              [min]="minPrice" 
+              [max]="maxPrice" 
+              [(ngModel)]="selectedMinPrice"
+              (input)="onPriceChange()"
+              class="range-min">
+            <input 
+              type="range" 
+              [min]="minPrice" 
+              [max]="maxPrice" 
+              [(ngModel)]="selectedMaxPrice"
+              (input)="onPriceChange()"
+              class="range-max">
+          </div>
+          
+          <div class="price-limits">
+            <span>{{ formatPrice(minPrice) }}</span>
+            <span>{{ formatPrice(maxPrice) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtre Volume -->
+    <div class="filter-section">
+      <div class="filter-header" (click)="toggleSection('volumes')">
+        <h4 class="filter-title">Volume</h4>
+        <span class="filter-arrow">▼</span>
+      </div>
+      <div class="filter-content" id="volumes">
+        <div *ngFor="let volume of volumes" class="filter-item">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="volume.checked"
+              (change)="onVolumeChange(volume)"
+              class="filter-checkbox">
+            <span class="checkmark"></span>
+            <span class="filter-text">{{ volume.name }}</span>
+            <span class="filter-count">({{ volume.count }})</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

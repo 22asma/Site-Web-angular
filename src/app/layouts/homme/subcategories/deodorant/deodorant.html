@@ -1,0 +1,89 @@
+<div class="deodorant-page">
+  <div class="page-container">
+    <!-- Navbar des filtres -->
+    <div class="sidebar">
+      <app-navbar (filtersChanged)="onFiltersChanged($event)"></app-navbar>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+      <!-- En-tête de la page -->
+      <div class="page-header">
+        <h1 class="page-title">{{ pageTitle }}</h1>
+        <p class="results-count">{{ filteredProducts.length }} produit(s) trouvé(s)</p>
+      </div>
+
+      <!-- Grille de produits -->
+      <div class="products-grid" *ngIf="paginatedProducts.length > 0">
+        <div class="product-card" *ngFor="let product of paginatedProducts">
+          <!-- Badge Nouveau -->
+          <div class="new-badge" *ngIf="product.isNew">NOUVEAU</div>
+
+          <!-- Image du produit -->
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name">
+          </div>
+
+          <!-- Informations du produit -->
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-price">{{ formatPrice(product.price) }}</p>
+
+            <!-- Contrôles de quantité -->
+            <div class="quantity-controls">
+              <button class="qty-btn" (click)="decrementQuantity(product)">−</button>
+              <input type="number" class="qty-input" [(ngModel)]="product.quantity" min="1" readonly>
+              <button class="qty-btn" (click)="incrementQuantity(product)">+</button>
+            </div>
+
+            <!-- Bouton d'action -->
+            <button 
+              class="action-btn" 
+              (click)="addToCart(product)">
+              <span class="btn-icon">🛒</span>
+              <span class="btn-text">AJOUTER AU PANIER</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message si aucun produit -->
+      <div class="no-products" *ngIf="paginatedProducts.length === 0">
+        <div class="no-products-icon">🔍</div>
+        <h3>Aucun produit trouvé</h3>
+        <p>Aucun déodorant ne correspond à vos critères de recherche.</p>
+        <p class="hint">Essayez de modifier vos filtres pour voir plus de résultats.</p>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button 
+          class="page-btn prev-btn" 
+          [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)">
+          ← Précédent
+        </button>
+
+        <div class="page-numbers">
+          <ng-container *ngFor="let page of getVisiblePages()">
+            <button 
+              *ngIf="page !== '...'"
+              class="page-btn" 
+              [class.active]="page === currentPage"
+              (click)="goToPage(+page)">
+              {{ page }}
+            </button>
+            <span *ngIf="page === '...'" class="ellipsis">...</span>
+          </ng-container>
+        </div>
+
+        <button 
+          class="page-btn next-btn" 
+          [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)">
+          Suivant →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

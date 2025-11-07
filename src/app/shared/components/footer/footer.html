@@ -1,0 +1,93 @@
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-container">
+      
+      <!-- Section Logo et Description -->
+      <div class="footer-section brand-section">
+        <div class="footer-logo">
+          <img src="assets/images/logo.jpg" alt="Logo" class="footer-logo-image">
+          <span class="footer-logo-text">Parfum Store</span>
+        </div>
+        <p class="footer-description">
+          Découvrez notre collection exclusive de parfums de luxe. 
+          L'élégance et la sophistication à portée de main.
+        </p>
+        <div class="contact-info">
+          <p>📧 contact@parfumstore.com</p>
+          <p>📞 +33 1 23 45 67 89</p>
+        </div>
+      </div>
+
+      <!-- Liens Rapides -->
+      <div class="footer-section">
+        <h3 class="footer-title">Liens Rapides</h3>
+        <ul class="footer-links">
+          <li><a (click)="navigateToQuickLink('catalogue')" class="footer-link">Catalogue</a></li>
+          <li><a (click)="navigateToQuickLink('offres')" class="footer-link">Offres Spéciales</a></li>
+          <li><a (click)="navigateToQuickLink('contact')" class="footer-link">Contact</a></li>
+          <li><a (click)="navigateToQuickLink('faq')" class="footer-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Réseaux Sociaux -->
+      <div class="footer-section">
+        <h3 class="footer-title">Suivez-nous</h3>
+        <div class="social-links">
+          <button (click)="openSocialMedia('facebook')" class="social-button facebook">
+            📘 Facebook
+          </button>
+          <button (click)="openSocialMedia('instagram')" class="social-button instagram">
+            📷 Instagram
+          </button>
+          <button (click)="openSocialMedia('tiktok')" class="social-button tiktok">
+            🎵 TikTok
+          </button>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-section newsletter-section">
+        <h3 class="footer-title">Newsletter</h3>
+        <p class="newsletter-description">
+          Restez informé de nos nouveautés et offres exclusives
+        </p>
+        <form (ngSubmit)="onNewsletterSubmit()" class="newsletter-form" *ngIf="!isSubscribed">
+          <div class="newsletter-input-group">
+            <input 
+              type="email" 
+              [(ngModel)]="newsletterEmail"
+              name="email"
+              placeholder="Votre adresse email"
+              class="newsletter-input"
+              required
+            >
+            <button type="submit" class="newsletter-button">
+              S'abonner
+            </button>
+          </div>
+        </form>
+        <div class="newsletter-success" *ngIf="isSubscribed">
+          ✅ Merci pour votre inscription !
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section Informations Légales -->
+  <div class="footer-bottom">
+    <div class="footer-container">
+      <div class="legal-section">
+        <div class="legal-links">
+          <a (click)="navigateToLegal('mentions')" class="legal-link">Mentions Légales</a>
+          <a (click)="navigateToLegal('cgv')" class="legal-link">CGV</a>
+          <a (click)="navigateToLegal('confidentialite')" class="legal-link">Confidentialité</a>
+          <a (click)="navigateToLegal('cookies')" class="legal-link">Cookies</a>
+        </div>
+        <div class="copyright">
+          <p>&copy; {{ currentYear }} Parfum Store. Tous droits réservés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

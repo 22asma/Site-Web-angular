@@ -1,0 +1,157 @@
+<div class="home-container">
+  <!-- Section Hero avec Carousel -->
+  <section class="hero-section">
+    <div class="hero-carousel">
+      <div class="carousel-container">
+        <div class="carousel-slides" [style.transform]="'translateX(-' + (currentSlideIndex * 100) + '%)'">
+          <div *ngFor="let slide of heroSlides" class="carousel-slide">
+            <div class="slide-image">
+              <img [src]="slide.image" [alt]="slide.title" class="slide-img">
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="slide-content">
+              <div class="slide-text">
+                <h1 class="slide-title">{{ slide.title }}</h1>
+                <h2 class="slide-subtitle">{{ slide.subtitle }}</h2>
+                <p class="slide-description">{{ slide.description }}</p>
+                <button 
+                  class="cta-button" 
+                  (click)="navigateToCategory(slide.category)">
+                  {{ slide.buttonText }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contrôles du carousel -->
+        <button class="carousel-control prev" (click)="prevSlide()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control next" (click)="nextSlide()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+          <button 
+            *ngFor="let slide of heroSlides; let i = index" 
+            class="indicator" 
+            [class.active]="i === currentSlideIndex"
+            (click)="goToSlide(i)">
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Parfums en Vedette -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Parfums en Vedette</h2>
+        <p class="section-subtitle">Découvrez nos fragrances les plus populaires</p>
+      </div>
+      
+      <div class="featured-grid">
+        <div *ngFor="let perfume of featuredPerfumes" class="perfume-card">
+          <div class="card-image">
+            <img [src]="perfume.image" [alt]="perfume.name" class="perfume-img">
+            <div class="card-badges">
+              <span *ngIf="perfume.isNew" class="badge new">Nouveau</span>
+              <span class="badge discount" *ngIf="perfume.originalPrice > perfume.price">
+                -{{ ((perfume.originalPrice - perfume.price) / perfume.originalPrice * 100).toFixed(0) }}%
+              </span>
+            </div>
+            <button class="favorite-btn" (click)="toggleFavorite(perfume.id)">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          
+          <div class="card-content">
+            <h3 class="perfume-name">{{ perfume.name }}</h3>
+            <p class="perfume-brand">{{ perfume.brand }}</p>
+            
+            <div class="rating">
+              <div class="stars">
+                <i *ngFor="let star of [1,2,3,4,5]" 
+                   [class.fas]="star <= perfume.rating" 
+                   [class.far]="star > perfume.rating" 
+                   class="fa-star">
+                </i>
+                <span class="rating-value">({{ perfume.rating }})</span>
+              </div>
+            </div>
+            
+            <div class="price">
+              <span class="current-price">{{ perfume.price }}€</span>
+              <span *ngIf="perfume.originalPrice > perfume.price" class="original-price">
+                {{ perfume.originalPrice }}€
+              </span>
+            </div>
+            
+            <div class="card-actions">
+              <button class="view-btn" (click)="viewProduct(perfume.id)">
+                Voir détails
+              </button>
+              <button class="cart-btn" (click)="addToCart(perfume.id)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Catégories -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Explorez par Catégorie</h2>
+        <p class="section-subtitle">Trouvez le parfum parfait pour chaque occasion</p>
+      </div>
+      
+      <div class="categories-grid">
+        <div class="category-card homme">
+          <div class="category-image">
+            <img src="assets/images/homme.jpg" alt="Parfums Homme" class="category-img">
+          </div>
+          <div class="category-content">
+            <h3>Parfums Homme</h3>
+            <p>Des fragrances boisées et épicées</p>
+            <button class="category-btn" (click)="navigateToCategory('homme')">
+              Découvrir <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="category-card femme">
+          <div class="category-image">
+            <img src="assets/images/femme.jpg" alt="Parfums Femme" class="category-img">
+          </div>
+          <div class="category-content">
+            <h3>Parfums Femme</h3>
+            <p>Des senteurs florales et fruitées</p>
+            <button class="category-btn" (click)="navigateToCategory('femme')">
+              Découvrir <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="category-card unisex">
+          <div class="category-image">
+            <img src="assets/images/unisex.jpg" alt="Parfums Unisex" class="category-img">
+          </div>
+          <div class="category-content">
+            <h3>Parfums Unisex</h3>
+            <p>Des créations pour tous</p>
+            <button class="category-btn" (click)="navigateToCategory('unisex')">
+              Découvrir <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

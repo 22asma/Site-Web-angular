@@ -1,0 +1,175 @@
+/* Container principal qui prend toute la largeur */
+.homme-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 0;
+}
+
+/* En-tête */
+.homme-header {
+  width: 100%;
+  background: white;
+  padding: 3rem 0 2rem 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 0;
+}
+
+.homme-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Navigation des sous-catégories */
+.homme-subnav {
+  width: 100%;
+  background: white;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 2px solid #e9ecef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.subnav-link {
+  text-decoration: none;
+  color: #6c757d;
+  padding: 1.2rem 2.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  background: white;
+}
+
+.subnav-link:hover {
+  color: #3498db;
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+.subnav-link.active {
+  color: #2c3e50;
+  border-bottom-color: #e74c3c;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+}
+
+.subnav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #e74c3c;
+}
+
+/* Contenu principal */
+.homme-content {
+  width: 100%;
+  min-height: calc(100vh - 200px);
+  padding: 3rem 0;
+  background: transparent;
+}
+
+/* Styles pour le router-outlet et son contenu */
+.homme-content ::ng-deep > * {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .homme-content ::ng-deep > * {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .homme-header {
+    padding: 2rem 0 1.5rem 0;
+  }
+  
+  .homme-title {
+    font-size: 2rem;
+    padding: 0 1rem;
+  }
+  
+  .homme-subnav {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .subnav-link {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+    border-left: 4px solid transparent;
+  }
+  
+  .subnav-link.active {
+    border-left-color: #e74c3c;
+    border-bottom-color: #e9ecef;
+  }
+  
+  .subnav-link.active::after {
+    display: none;
+  }
+  
+  .homme-content {
+    padding: 2rem 0;
+  }
+  
+  .homme-content ::ng-deep > * {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .homme-title {
+    font-size: 1.75rem;
+  }
+  
+  .subnav-link {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .homme-content {
+    padding: 1.5rem 0;
+  }
+  
+  .homme-content ::ng-deep > * {
+    padding: 0 0.5rem;
+  }
+}
+
+/* Animation pour les transitions */
+.homme-content ::ng-deep router-outlet ~ * {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

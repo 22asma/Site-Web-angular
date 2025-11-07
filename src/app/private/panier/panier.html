@@ -1,0 +1,143 @@
+<div class="panier-container">
+  <div class="panier-header">
+    <h1>Mon Panier</h1>
+    <span class="nombre-articles">{{ produits.length }} article(s)</span>
+  </div>
+
+  <div class="panier-content" *ngIf="produits.length > 0; else panierVide">
+    <div class="panier-gauche">
+      <!-- Liste des produits -->
+      <div class="produit-card" *ngFor="let produit of produits">
+        <div class="produit-image">
+          <img [src]="produit.image" [alt]="produit.nom">
+        </div>
+        
+        <div class="produit-details">
+          <h3 class="produit-nom">{{ produit.nom }}</h3>
+          <p class="produit-marque">{{ produit.marque }}</p>
+          <p class="produit-taille">{{ produit.taille }}</p>
+        </div>
+
+        <div class="produit-quantite">
+          <button class="btn-quantite" (click)="diminuerQuantite(produit)">
+            <i class="fas fa-minus"></i>
+          </button>
+          <span class="quantite">{{ produit.quantite }}</span>
+          <button class="btn-quantite" (click)="augmenterQuantite(produit)">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+
+        <div class="produit-prix">
+          <p class="prix-unitaire">{{ produit.prix | currency:'EUR':'symbol':'1.2-2':'fr' }}</p>
+          <p class="prix-total">{{ (produit.prix * produit.quantite) | currency:'EUR':'symbol':'1.2-2':'fr' }}</p>
+        </div>
+
+        <button class="btn-supprimer" (click)="supprimerProduit(produit.id)">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="actions-panier">
+        <button class="btn-continuer" (click)="continuerAchats()">
+          <i class="fas fa-arrow-left"></i> Continuer mes achats
+        </button>
+        <button class="btn-vider" (click)="viderPanier()">
+          <i class="fas fa-trash"></i> Vider le panier
+        </button>
+      </div>
+    </div>
+
+    <div class="panier-droite">
+      <!-- Code promo -->
+      <div class="code-promo-section">
+        <h3>Code Promo</h3>
+        <div class="code-promo-input">
+          <input 
+            type="text" 
+            [(ngModel)]="codePromo" 
+            placeholder="Entrez votre code"
+            class="input-promo">
+          <button class="btn-appliquer" (click)="appliquerCodePromo()">
+            Appliquer
+          </button>
+        </div>
+        <p class="promo-info" *ngIf="reduction > 0">
+          <i class="fas fa-check-circle"></i> Réduction de {{ reduction }}% appliquée
+        </p>
+      </div>
+
+      <!-- Résumé de commande -->
+      <div class="resume-commande">
+        <h3>Résumé de la commande</h3>
+        
+        <div class="ligne-resume">
+          <span>Sous-total</span>
+          <span>{{ sousTotal | currency:'EUR':'symbol':'1.2-2':'fr' }}</span>
+        </div>
+
+        <div class="ligne-resume" *ngIf="reduction > 0">
+          <span>Réduction ({{ reduction }}%)</span>
+          <span class="reduction">-{{ montantReduction | currency:'EUR':'symbol':'1.2-2':'fr' }}</span>
+        </div>
+
+        <div class="ligne-resume">
+          <span>Frais de livraison</span>
+          <span *ngIf="sousTotal >= 100 || livraisonGratuite" class="gratuit">
+            GRATUIT
+          </span>
+          <span *ngIf="sousTotal < 100 && !livraisonGratuite">
+            {{ fraisLivraison | currency:'EUR':'symbol':'1.2-2':'fr' }}
+          </span>
+        </div>
+
+        <div class="info-livraison" *ngIf="sousTotal < 100">
+          <i class="fas fa-info-circle"></i>
+          Plus que {{ (100 - sousTotal) | currency:'EUR':'symbol':'1.2-2':'fr' }} pour la livraison gratuite
+        </div>
+
+        <div class="ligne-total">
+          <span>Total</span>
+          <span class="prix-total-final">{{ totalFinal | currency:'EUR':'symbol':'1.2-2':'fr' }}</span>
+        </div>
+
+        <button class="btn-commander" (click)="validerCommande()">
+          <i class="fas fa-lock"></i> Passer la commande
+        </button>
+
+        <div class="paiement-securise">
+          <i class="fas fa-shield-alt"></i> Paiement 100% sécurisé
+        </div>
+      </div>
+
+      <!-- Avantages -->
+      <div class="avantages">
+        <div class="avantage-item">
+          <i class="fas fa-truck"></i>
+          <span>Livraison rapide</span>
+        </div>
+        <div class="avantage-item">
+          <i class="fas fa-undo"></i>
+          <span>Retour gratuit sous 30 jours</span>
+        </div>
+        <div class="avantage-item">
+          <i class="fas fa-certificate"></i>
+          <span>Produits 100% authentiques</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panier vide -->
+  <ng-template #panierVide>
+    <div class="panier-vide">
+      <i class="fas fa-shopping-bag"></i>
+      <h2>Votre panier est vide</h2>
+      <p>Découvrez notre sélection de parfums d'exception</p>
+      <button class="btn-decouvrir" (click)="continuerAchats()">
+        Découvrir nos parfums
+      </button>
+    </div>
+  </ng-template>
+</div>

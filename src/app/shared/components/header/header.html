@@ -1,0 +1,215 @@
+<header class="header">
+  <!-- Header avec logo, recherche et actions -->
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="/" class="logo-link">
+        <img src="assets/images/logo.jpg" alt="Logo" class="logo-image">
+        <span class="logo-text">Parfum Store</span>
+      </a>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-container">
+      <div class="search-box">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput($event)"
+          (keyup.enter)="onSearch()"
+          placeholder="Rechercher un parfum, une marque..."
+          class="search-input"
+        >
+        <button (click)="onSearch()" class="search-button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Icônes principales -->
+    <div class="header-actions">
+      <button (click)="openCart()" class="action-button cart-button">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+        <span class="action-label">Panier</span>
+      </button>
+
+      <button (click)="openFavorites()" class="action-button favorites-button">
+        <i class="fas fa-heart"></i>
+        <span class="badge" *ngIf="favoriteCount > 0">{{ favoriteCount }}</span>
+        <span class="action-label">Favoris</span>
+      </button>
+
+      <button (click)="openConnexionModal()" class="action-button profile-button">
+        <i class="fas fa-user"></i>
+        <span class="action-label">{{ isLoggedIn ? 'Profil' : 'Connexion' }}</span>
+      </button>
+    </div>
+
+    <!-- Menu hamburger pour mobile -->
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  
+  <!-- Menu de navigation principal -->
+  <nav class="top-navigation">
+    <div class="nav-container">
+      <ul class="top-nav-list">
+        <li class="top-nav-item">
+          <a 
+            (click)="navigateTo('accueil')" 
+            class="top-nav-link" 
+            [class.active]="isLinkActive('accueil')">
+            Accueil
+          </a>
+        </li>
+        
+        <li class="top-nav-item has-submenu" 
+            (mouseenter)="onSubmenuMouseEnter('homme')" 
+            (mouseleave)="onSubmenuMouseLeave()">
+          <a 
+            class="top-nav-link"
+            [class.active]="isLinkActive('hommes')">
+            Parfum Homme
+            <span class="dropdown-arrow">▼</span>
+          </a>
+          <ul class="submenu" [class.active]="activeSubmenu === 'homme'">
+            <li><a (click)="navigateTo('parfums-homme', 'deodorant')" class="submenu-link">Déodorant</a></li>
+            <li><a (click)="navigateTo('parfums-homme', 'eau-de-toilette')" class="submenu-link">Eau de Toilette</a></li>
+            <li><a (click)="navigateTo('parfums-homme', 'extrait-parfum')" class="submenu-link">Extrait Parfum</a></li>
+            <li><a (click)="navigateTo('parfums-homme', 'coffrets')" class="submenu-link">Coffrets</a></li>
+            <li><a (click)="navigateTo('parfums-homme', 'brume')" class="submenu-link">Brume</a></li>
+          </ul>
+        </li>
+        
+        <li class="top-nav-item has-submenu" 
+            (mouseenter)="onSubmenuMouseEnter('femme')" 
+            (mouseleave)="onSubmenuMouseLeave()">
+          <a 
+            class="top-nav-link"
+            [class.active]="isLinkActive('femmes')">
+            Parfum Femme
+            <span class="dropdown-arrow">▼</span>
+          </a>
+          <ul class="submenu" [class.active]="activeSubmenu === 'femme'">
+            <li><a (click)="navigateTo('parfums-femme', 'deodorant')" class="submenu-link">Déodorant</a></li>
+            <li><a (click)="navigateTo('parfums-femme', 'eau-toilette')" class="submenu-link">Eau de Toilette</a></li>
+            <li><a (click)="navigateTo('parfums-femme', 'coffrets')" class="submenu-link">Coffrets</a></li>
+            <li><a (click)="navigateTo('parfums-femme', 'brume')" class="submenu-link">Brume</a></li>
+            <li><a (click)="navigateTo('parfums-femme', 'extrait')" class="submenu-link">Extrait Parfum</a></li>
+          </ul>
+        </li>
+        
+        <li class="top-nav-item">
+          <a 
+            (click)="navigateTo('unisex')" 
+            class="top-nav-link"
+            [class.active]="isLinkActive('unisex')">
+            Unisex
+          </a>
+        </li>
+        
+        <li class="top-nav-item">
+          <a 
+            (click)="navigateTo('nouveautes')" 
+            class="top-nav-link highlight"
+            [class.active]="isLinkActive('nouveautes')">
+            Nouveautés
+          </a>
+        </li>
+        
+        <li class="top-nav-item">
+          <a 
+            (click)="navigateTo('offres')" 
+            class="top-nav-link special"
+            [class.active]="isLinkActive('offres-speciales')">
+            Offres Spéciales
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <nav class="mobile-navigation" [class.mobile-open]="isMenuOpen">
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item">
+        <a 
+          (click)="navigateTo('accueil')" 
+          class="mobile-nav-link"
+          [class.active]="isLinkActive('accueil')">
+          Accueil
+        </a>
+      </li>
+      
+      <li class="mobile-nav-item">
+        <a 
+          (click)="toggleSubmenu('homme')" 
+          class="mobile-nav-link"
+          [class.active]="isLinkActive('hommes')">
+          Parfum Homme
+          <span class="mobile-arrow" [class.rotated]="activeSubmenu === 'homme'">▼</span>
+        </a>
+        <ul class="mobile-submenu" [class.active]="activeSubmenu === 'homme'">
+          <li><a (click)="navigateTo('parfums-homme', 'deodorant')" class="mobile-submenu-link">Déodorant</a></li>
+          <li><a (click)="navigateTo('parfums-homme', 'eau-toilette')" class="mobile-submenu-link">Eau de Toilette</a></li>
+          <li><a (click)="navigateTo('parfums-homme', 'coffrets')" class="mobile-submenu-link">Coffrets</a></li>
+          <li><a (click)="navigateTo('parfums-homme', 'brume')" class="mobile-submenu-link">Brume</a></li>
+          <li><a (click)="navigateTo('parfums-homme', 'extrait')" class="mobile-submenu-link">Extrait Parfum</a></li>
+        </ul>
+      </li>
+      
+      <li class="mobile-nav-item">
+        <a 
+          (click)="toggleSubmenu('femme')" 
+          class="mobile-nav-link"
+          [class.active]="isLinkActive('femmes')">
+          Parfum Femme
+          <span class="mobile-arrow" [class.rotated]="activeSubmenu === 'femme'">▼</span>
+        </a>
+        <ul class="mobile-submenu" [class.active]="activeSubmenu === 'femme'">
+          <li><a (click)="navigateTo('parfums-femme', 'deodorant')" class="mobile-submenu-link">Déodorant</a></li>
+          <li><a (click)="navigateTo('parfums-femme', 'eau-toilette')" class="mobile-submenu-link">Eau de Toilette</a></li>
+          <li><a (click)="navigateTo('parfums-femme', 'coffrets')" class="mobile-submenu-link">Coffrets</a></li>
+          <li><a (click)="navigateTo('parfums-femme', 'brume')" class="mobile-submenu-link">Brume</a></li>
+          <li><a (click)="navigateTo('parfums-femme', 'extrait')" class="mobile-submenu-link">Extrait Parfum</a></li>
+        </ul>
+      </li>
+      
+      <li class="mobile-nav-item">
+        <a 
+          (click)="navigateTo('unisex')" 
+          class="mobile-nav-link"
+          [class.active]="isLinkActive('unisex')">
+          Unisex
+        </a>
+      </li>
+      
+      <li class="mobile-nav-item">
+        <a 
+          (click)="navigateTo('nouveautes')" 
+          class="mobile-nav-link highlight"
+          [class.active]="isLinkActive('nouveautes')">
+          Nouveautés
+        </a>
+      </li>
+      
+      <li class="mobile-nav-item">
+        <a 
+          (click)="navigateTo('offres')" 
+          class="mobile-nav-link special"
+          [class.active]="isLinkActive('offres-speciales')">
+          Offres Spéciales
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<app-connexion 
+  [isOpen]="isConnexionModalOpen" 
+  (close)="closeConnexionModal()">
+</app-connexion>

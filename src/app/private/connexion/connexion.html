@@ -1,0 +1,99 @@
+<!-- Modal de connexion/inscription -->
+<div 
+  class="modal-overlay" 
+  *ngIf="isOpen" 
+  (click)="closeModal()">
+  
+  <div 
+    class="modal-content" 
+    (click)="onModalClick($event)">
+    
+    <!-- Header du modal -->
+    <div class="modal-header">
+      <h2>{{ isLoginMode ? 'Connexion' : 'Inscription' }}</h2>
+      <button class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+
+    <!-- Formulaire -->
+    <form class="auth-form" (ngSubmit)="onSubmit()">
+      <!-- Champs communs -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="votre@email.com" 
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input 
+          type="password" 
+          id="password" 
+          [placeholder]="isLoginMode ? 'Votre mot de passe' : 'Créez un mot de passe'" 
+          required>
+      </div>
+
+      <!-- Champs supplémentaires pour l'inscription -->
+      <div *ngIf="!isLoginMode" class="additional-fields">
+        <div class="form-group">
+          <label for="firstName">Prénom</label>
+          <input 
+            type="text" 
+            id="firstName" 
+            placeholder="Votre prénom">
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Nom</label>
+          <input 
+            type="text" 
+            id="lastName" 
+            placeholder="Votre nom">
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            placeholder="Confirmez votre mot de passe">
+        </div>
+      </div>
+
+      <!-- Bouton de soumission -->
+      <button type="submit" class="submit-btn">
+        {{ isLoginMode ? 'Se connecter' : 'Créer un compte' }}
+      </button>
+
+      <!-- Lien pour switcher entre les modes -->
+      <div class="switch-mode">
+        <p>
+          {{ isLoginMode ? 'Pas encore de compte ?' : 'Déjà un compte ?' }}
+          <a href="#" (click)="switchMode(); $event.preventDefault()" class="switch-link">
+            {{ isLoginMode ? 'Créer un compte' : 'Se connecter' }}
+          </a>
+        </p>
+      </div>
+
+      <!-- Séparateur -->
+      <div class="separator">
+        <span>Ou</span>
+      </div>
+
+      <!-- Connexion sociale -->
+      <div class="social-login">
+        <button type="button" class="social-btn google-btn">
+          <span class="social-icon">G</span>
+          Continuer avec Google
+        </button>
+        
+        <button type="button" class="social-btn facebook-btn">
+          <span class="social-icon">f</span>
+          Continuer avec Facebook
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
